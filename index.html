@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>星折りの夜</title>
+<meta name="claude:search" content="星折りの夜は、日本のアニメ風3Dの魔法陣アクションゲーム。空中に紋（三角・四角・いなずま・うずまき・丸・星）を描き、魔法陣を重ね、溜めて撃つ。墨にぬりつぶされた浮島を歩いて人と話し、紋を集めて色を取りもどす物語（オープンワールド探索・RPG）と、折り紙の妖から願い灯を守る防衛モード、巨大な墨の龍に一人で挑むレイドボス戦がある。PC、スマホ、VRヘッドセット（防衛のみ）のブラウザで遊べる。">
+<meta name="description" content="空に紋を描き、魔法陣を重ねて撃つ。日本のアニメ風3Dの魔法陣ディフェンスと、浮島を歩く物語、一人で挑む巨大な龍との大戦。ブラウザとVRヘッドセットで遊べます。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="ui/night.webp"><link rel="preload" as="image" href="ui/emblem.webp"><link rel="preload" as="image" href="ui/rule.webp">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-view="load">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset=".45" stop-color="#7fd6ff"/><stop offset="1" stop-color="#2f86d8"/></linearGradient></defs><symbol id="i-walk" viewBox="0 0 32 32"><path d="M4 9c4 2 20 2 24 0M6.5 13h19M9.5 10.6V27M22.5 10.6V27"/><path d="M16 10.6V13"/><path class="f" d="M16 17l1.1 2.9L20 21l-2.9 1.100L16 25l-1.1-2.900L12 21l2.9-1.100z"/></symbol><symbol id="i-lamp" viewBox="0 0 32 32"><path d="M7 11 16 5l9 6M9 11h14M10.5 11v9h11v-9M13 20l-1 3h8l-1-3M10 27h12M16 23v4"/><path class="f" d="M16 12.600c.6 1.7 2.4 2.6 2.4 4.300a2.4 2.4 0 0 1-4.8 0c0-1.7 1.8-2.6 2.4-4.300z"/></symbol><symbol id="i-vr" viewBox="0 0 32 32"><path d="M5 11h22a1.6 1.6 0 0 1 1.6 1.600v7A1.6 1.6 0 0 1 27 21.200h-5.600l-3.2-3.300a3 3 0 0 0-4.4 0l-3.2 3.300H5a1.6 1.6 0 0 1-1.6-1.600v-7A1.6 1.6 0 0 1 5 11zM9 11V9.200A1.7 1.7 0 0 1 10.7 7.500h10.600A1.7 1.7 0 0 1 23 9.200V11"/></symbol><symbol id="i-book" viewBox="0 0 32 32"><path d="M16 8.500C13 6.5 8.5 6 4.5 6.500v18c4-.5 8.5 0 11.5 2 3-2 7.5-2.5 11.5-2v-18c-4-.5-8.5 0-11.5 2zM16 8.500v18"/><path class="f" d="m22 11 .9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></symbol><symbol id="i-help" viewBox="0 0 32 32"><path d="M22 4.500c-6 3-11 9-13 16l-1.5 6 5-3.500c6-4 9.5-10.5 9.5-18.500zM9 21.500l6-7"/></symbol><symbol id="i-map" viewBox="0 0 32 32"><path d="M4 8.5 12 6l8 2.500L28 6v17.500L20 26l-8-2.500L4 26zM12 6v17.500M20 8.500V26"/></symbol><symbol id="i-pause" viewBox="0 0 32 32"><path d="M12 8v16M20 8v16"/></symbol><symbol id="i-cast" viewBox="0 0 32 32"><circle cx="12.5" cy="11.5" r="4.5"/><path d="M4.5 26c.6-5 3.5-8 8-8s7.4 3 8 8M20 7.500a4.3 4.3 0 0 1 0 8M22.5 18.800c3 1 4.8 3.5 5.2 7.2"/></symbol><symbol id="i-set" viewBox="0 0 32 32"><circle cx="16" cy="16" r="4.2"/><path d="M16 4.500v4M16 23.500v4M4.5 16h4M23.5 16h4M7.9 7.900l2.8 2.800M21.3 21.300l2.8 2.800M24.1 7.900l-2.8 2.800M10.7 21.300l-2.8 2.8"/></symbol><symbol id="i-dragon" viewBox="0 0 32 32"><path d="M4 23c4 4 9 4 12 0s2-8 5-9.500c2.400-1.200 5.200-.4 7 1.500M28 15c-2.500 2.600-5.600 3-8 2.400M9 12c0-4 3.500-6.500 7-6 3 .4 4.600 2.600 4.300 4.600M20 7.500l3.400-4.300M22.300 9l5-2.800M4 23c-.6-1.800-.3-3.200.6-4.600M11 25.500l-1 3M15 24l1 3"/><path class="f" d="m23.200 12.600 1.700.6-1.300 1.200z"/></symbol><symbol id="i-star" viewBox="0 0 32 32"><path class="f" d="m16 3 3.2 9.800L29 16l-9.8 3.200L16 29l-3.2-9.800L3 16l9.8-3.200z"/></symbol><symbol id="i-hp" viewBox="0 0 32 32"><path fill="url(#hpg)" d="M16 2c2 6.5 9 9.5 9 17.500a9 9 0 0 1-18 0C7 14 11.5 11.5 12.5 7c1.6 1.2 2.5 2.7 2.7 4.500C16.5 8.5 17 5.5 16 2z"/><path fill="#fff" d="M16.2 15.500c.8 2.5 3.6 3.3 3.6 6a3.8 3.8 0 0 1-7.6 0c0-2.7 3-3.5 4-6z"/></symbol><symbol id="i-dango" viewBox="0 0 32 32"><path d="M16 3v27" stroke="#c99a5a" stroke-width="1.8"/><circle cx="16" cy="8" r="4.6" fill="#ffb3c4" stroke="none"/><circle cx="16" cy="16" r="4.6" fill="#fff3dc" stroke="none"/><circle cx="16" cy="24" r="4.6" fill="#a9cf86" stroke="none"/><path d="M13.7 6.600a3 3 0 0 1 2-1.300M13.7 14.600a3 3 0 0 1 2-1.300M13.7 22.600a3 3 0 0 1 2-1.3" stroke="#fff" stroke-width="1.2"/></symbol><symbol id="i-brush" viewBox="0 0 32 32"><path d="M27 5 15.5 17.500M13 16l4.5 3.500c-1 5.5-5.5 7.5-11 7 2.5-2 2.5-4 3-6.5.4-2 1.6-3.5 3.5-4z"/></symbol><symbol id="i-dash" viewBox="0 0 32 32"><path d="M4 11h13a3.5 3.5 0 1 0-3.5-3.500M4 16h20a3.5 3.5 0 1 1-3.5 3.500M4 21h9a3 3 0 1 1-3 3"/></symbol><symbol id="i-jump" viewBox="0 0 32 32"><path d="M5 20c3-8 8-11 11-14 3 3 8 6 11 14-4-2.5-7-3-9-2.500V27h-4v-9.500c-2-.5-5 0-9 2.500z"/></symbol></svg>
+<canvas id="view" aria-label="ゲーム画面。空をなぞって紋を描きます"></canvas>
+
+<div id="load" class="layer">
+  <img class="emb" src="ui/emblem.webp" alt="">
+  <p class="brush">星折りの夜</p>
+  <div class="bar"><i id="loadbar"></i></div>
+  <p id="loadmsg">紙を折っています</p>
+  <p id="loadtip"></p>
+</div>
+
+<section id="title" class="layer">
+  <div class="veil"></div>
+  <img class="emb" src="ui/emblem.webp" alt="">
+  <h1><span class="brush">星折りの夜</span><small>魔法陣の物語</small><i class="seal brush" aria-hidden="true">星<br>折</i><em id="titlename" hidden></em></h1>
+  <p id="lead">色をなくした浮島を歩き、紋を見つける。<br>あなたの線が、魔法になり、星座になる。</p>
+  <nav id="cards">
+    <button id="walk" class="card c1"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-walk"/></svg><span>島をあるく</span><small>物語</small></button>
+    <button id="start" class="card c5"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-lamp"/></svg><span>灯をまもる</span><small>防衛</small></button>
+    <button id="raid" class="card c6"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-dragon"/></svg><span>墨龍にいどむ</span><small>大戦</small></button>
+    <button id="vr" class="card c2"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-vr"/></svg><span>ＶＲでまもる</span></button>
+    <button id="book" class="card c3"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-book"/></svg><span>魔導書</span></button>
+    <button id="conf" class="card c4"><i class="str"></i><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-help"/></svg><span>遊びかた</span></button>
+  </nav>
+  <fieldset id="level"><legend>夜の深さ</legend>
+    <label><input type="radio" name="lv" id="lv-easy" value="easy"><span>ゆったり</span></label>
+    <label><input type="radio" name="lv" id="lv-normal" value="normal" checked><span>ふつう</span></label>
+    <label><input type="radio" name="lv" id="lv-hard" value="hard"><span>きわめ</span></label>
+  </fieldset>
+</section>
+
+<section id="hud" class="layer" aria-live="off">
+  <div id="info"><b id="wname" class="brush"></b><span id="flames" role="img"></span></div>
+  <ol id="nights" aria-hidden="true"></ol>
+  <div id="count"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-star"/></svg><b id="wishn">0</b><span>還した願い</span></div>
+  <nav id="tools"><button id="mapb" class="ao tool" aria-label="地図"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-map"/></svg><kbd>M</kbd></button><button id="bookb" class="tool" aria-label="魔導書"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-book"/></svg><kbd>B</kbd></button><button id="pause" class="tool" aria-label="一時停止"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-pause"/></svg><kbd>Esc</kbd></button></nav>
+  <ul id="sheet"></ul>
+  <div id="stack"><b id="lvn"></b><b id="combo"></b><div id="slots"></div><div id="ink" role="img" aria-label="墨"><i></i><span>墨</span></div></div>
+  <button id="light" class="med" disabled aria-label="奥義"><i class="in"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-star"/></svg></i><b class="brush">奥義</b><kbd>R</kbd></button>
+  <!-- 島の冒険 -->
+  <div id="mini" class="ao" aria-hidden="true"><canvas id="minic" width="336" height="336"></canvas><b id="mplace"></b></div>
+  <ul id="goals" class="ao"></ul>
+  <div id="goalmark" class="ao" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m16 2 3.4 10.600L30 16l-10.6 3.400L16 30l-3.4-10.600L2 16l10.6-3.400z" fill="#ffd27a" stroke="#1a2250" stroke-width="1.4" stroke-linejoin="round"/><path d="m16 9 1.6 5.400L23 16l-5.4 1.600L16 23l-1.6-5.400L9 16l5.4-1.600z" fill="#fff"/></svg></div>
+  <div id="foe" class="ao"><b></b><i></i><span></span></div>
+  <div id="mit" class="ao" aria-hidden="true"><i></i></div>
+  <button id="prompt" class="ao"><kbd>E</kbd><span></span></button>
+  <button id="assist" class="ao med" hidden aria-label="仲間を呼ぶ"><i class="in"></i><b class="brush">呼</b><kbd>Q</kbd></button>
+  <button id="dango" class="ao med" aria-label="だんごを食べる"><i class="in"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-dango"/></svg></i><b id="dangoN">0</b><kbd>H</kbd></button>
+  <div id="stick" class="ao tc"><i></i></div>
+  <button id="bbrush" class="ao tc med" aria-label="筆：なぞって描く"><i class="in"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-brush"/></svg></i><b>筆</b></button><button id="bdash" class="ao tc med" aria-label="よける"><i class="in"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-dash"/></svg></i><b>避</b></button><button id="bjump" class="ao tc med" aria-label="跳ぶ"><i class="in"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-jump"/></svg></i><b>跳</b></button>
+  <div id="timer" class="ao"></div>
+  <!-- 墨龍との戦い -->
+  <div id="raidbar"><p><span class="rk"></span><b>千夜ノ墨龍</b><time></time></p><i></i><p class="sub"><span class="ph"></span><span class="lv" role="img" aria-label="継げる灯"></span></p></div>
+</section>
+<div id="area" aria-hidden="true"><b></b><span></span></div>
+<div id="tip" role="status"></div><div id="bond" role="status"></div><div id="ally" aria-hidden="true"><b></b><span class="brush"></span></div>
+<div id="choose"><p>ひとつだけ、紋を描く</p></div>
+<section id="talk" aria-live="polite"><div id="tasks"></div><div id="tbox"><p id="tname"><b></b><span></span></p><p id="tline"></p></div></section>
+<section id="map"><div class="mapw"><canvas id="mapc" width="1100" height="1100"></canvas><div id="maplamps"></div></div><aside><h2>宵ノ浮島</h2><p id="mapinfo"></p><ul id="mapkey"><li class="k1">いまいる場所</li><li class="k2">めざす場所</li><li class="k3">灯のついた灯籠</li><li class="k4">まだ灯っていない灯籠</li></ul><p class="dim">灯のついた灯籠を選ぶと、そこへ飛べます。</p><button id="mapx" class="btn">とじる</button></aside></section>
+<section id="ending"><div><h2 class="brush">めでたし めでたし</h2><p></p><button id="endok" class="btn">島へもどる</button></div></section>
+<section id="rend"><div class="sheetbox"><i class="gr brush" aria-label="評"></i><h2 class="brush"></h2><p class="lead"></p><dl></dl><ul class="pz"></ul><div class="row"><button id="rnext" class="btn">次の段へ</button><button id="ragain" class="btn sub">もう一度</button><button id="rback" class="btn sub">戦いを終える</button></div></div></section>
+<div id="nums" aria-hidden="true"></div>
+<div id="fade"></div>
+
+<div id="wave" aria-hidden="true"><b class="brush"></b><span></span></div>
+<div id="spell" aria-hidden="true"><b class="brush"></b><em></em></div>
+<div id="toast" role="status"></div>
+<div id="bubble" role="status"><p></p></div>
+<div id="hurt"></div>
+
+<section id="result" class="layer">
+  <div class="sheetbox">
+    <h2 class="brush" id="rtitle"></h2>
+    <p id="rlead"></p>
+    <dl id="rnums"></dl>
+    <section id="rcons"><h3>今夜、あなたが描いた星座</h3><div id="cons"></div></section>
+    <section id="rwish"><h3>空へ還った願い</h3><ul id="wlist"></ul></section>
+    <div class="row"><button id="again" class="btn">もう一夜</button><button id="gaze" class="btn sub">星空をながめる</button><button id="home" class="btn sub">はじめに戻る</button></div>
+  </div>
+</section>
+<button id="back" class="btn sub">結果に戻る</button>
+
+<dialog id="menu">
+  <img class="emb" src="ui/emblem.webp" alt="">
+  <nav id="tabs" role="tablist" aria-label="帳面">
+    <button role="tab" id="t-book" data-t="book" aria-controls="pg-book"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-book"/></svg><span>魔導書</span></button><button role="tab" id="t-cast" data-t="cast" aria-controls="pg-cast"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-cast"/></svg><span>人びと</span></button><button role="tab" id="t-help" data-t="help" aria-controls="pg-help"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-help"/></svg><span>遊びかた</span></button><button role="tab" id="t-set" data-t="set" aria-controls="pg-set"><svg class="ic " viewBox="0 0 32 32" aria-hidden="true"><use href="#i-set"/></svg><span>設定</span></button>
+  </nav>
+  <header><h2 id="ctitle" tabindex="-1">魔導書</h2><p id="csub"></p></header>
+  <section id="pg-book" class="pg" role="tabpanel"><div id="spells"></div><aside id="spd"></aside></section>
+  <section id="pg-cast" class="pg" role="tabpanel"><div id="castl"></div><aside id="castd"></aside></section>
+  <section id="pg-help" class="pg" role="tabpanel">
+    <div class="hc" data-h="def"><h3>灯をまもる</h3><ol>
+      <li><b>描く</b><p>空をなぞって、妖の頭上にある紋と同じ形を一筆で描きます。</p></li>
+      <li><b>重ねる</b><p>続けて描くと魔法陣が3枚まで重なり、広く強くなります。</p></li>
+      <li><b>撃つ</b><p>妖をクリック、またはタップ。紋がぜんぶ解けると、願いが空へ還ります。</p></li>
+      <li><b>溜める</b><p>魔法陣があるときに長押しすると三段まで太ります。輪が閉じた瞬間に放つと「会心」。欲ばると暴発します。</p></li>
+      <li><b>墨</b><p>描くたび、溜めるたびに減ります。尽きると、すり終わるまで描けません。妖を還すともどります。</p></li>
+    </ol><p class="dim">キーボードなら <kbd>1</kbd>〜<kbd>6</kbd> で紋、<kbd>スペース</kbd> で近い妖へ発射（長押しで溜め）、<kbd>R</kbd> で奥義、<kbd>Esc</kbd> で一時停止。</p>
+    <p class="dim">VRではトリガーを引いたまま描き、短く引くか、手を前へ突き出すと撃てます。素手のハンドトラッキングでも遊べます。</p></div>
+    <div class="hc" data-h="adv"><h3>島をあるく</h3><ol>
+      <li><b>歩く</b><p><span class="pc"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> で歩き、右ドラッグか <kbd>←</kbd><kbd>→</kbd> で見まわします。</span><span class="tch">左の輪で歩き、右がわをなぞって見まわします。</span></p></li>
+      <li><b>描く</b><p><span class="pc">左ドラッグで紋、クリックで発射、長押しで溜めます。</span><span class="tch">「筆」を押してから紋をなぞり、タップで発射、長押しで溜めます。</span></p></li>
+      <li><b>よける</b><p><span class="pc"><kbd>Shift</kbd>。押しつづけると走ります。</span><span class="tch">「避」。</span>赤い予告が満ちる瞬間によけると「見切り」になり、時間がゆっくり流れます。</p></li>
+      <li><b>跳ぶ</b><p><span class="pc"><kbd>Space</kbd>。</span><span class="tch">「跳」。</span>空中で押しつづけると紙の翼がひらきます。</p></li>
+      <li><b>ほか</b><p><span class="pc"><kbd>E</kbd> 話す　<kbd>Q</kbd> 仲間を呼ぶ　<kbd>H</kbd> だんご　<kbd>M</kbd> 地図　<kbd>B</kbd> 魔導書　<kbd>R</kbd> 奥義</span><span class="tch">光った灯籠では、休んで地図から別の灯籠へ飛べます。</span></p></li>
+    </ol></div>
+    <div class="hc" data-h="raid"><h3>墨龍にいどむ</h3><ol>
+      <li><b>こわす</b><p>歩きかたと描きかたは「島をあるく」と同じです。体の光る紋をねらい、角や爪や願いの輪をこわします。</p></li>
+      <li><b>墜とす</b><p>いくつかこわすと、龍が墜ちます。のどの逆鱗は、ふだんの倍ほど効きます。</p></li>
+      <li><b>しのぐ</b><p>墨の波は跳んでこえます。ほかの赤い予告は、満ちる瞬間によけます。</p></li>
+      <li><b>灯す</b><p>墨が満ちてきたら、四つの大灯籠に△の焔を灯します。</p></li>
+      <li><b>解く</b><p>「千夜の帳」がおりたら、閉じるまえに中央の三つの紋を解きます。</p></li>
+    </ol></div>
+  </section>
+  <section id="pg-set" class="pg" role="tabpanel">
+    <label class="set"><span>音量</span><input type="range" id="vol" min="0" max="100" value="80"></label>
+    <label class="set"><span>光とゆれの演出をひかえめにする</span><input type="checkbox" id="calm"></label>
+    <div class="set"><span>いっしょに歩く相棒の姿</span><div class="seg" id="setform"></div></div>
+    <p class="dim" id="formnote">人の姿は、物語の最後に明かされます。先に見たいときだけ選んでください。</p>
+  </section>
+  <footer class="row"><button class="btn" id="resume">とじる</button><button class="btn sub" id="quit">はじめに戻る</button></footer>
+</dialog>
+<dialog id="dvr" class="win"><h2 tabindex="-1">ＶＲで遊ぶには</h2><p id="vrmsg"></p><form method="dialog"><button class="btn">とじる</button></form></dialog>
+<dialog id="dwalk" class="win"><h2 tabindex="-1">島をあるく</h2><p id="walkmsg"></p><form method="dialog" class="row"><button class="btn" value="go">続きから</button><button class="btn sub" value="new">はじめから</button><button class="btn sub" value="">やめる</button></form></dialog>
+<dialog id="draid" class="win"><div class="art" role="img" aria-label="千夜ノ墨龍"></div><h2 tabindex="-1">千夜ノ墨龍</h2><p id="rkmsg"></p><div class="rks"><button id="rkm" type="button" aria-label="段を下げる">◀</button><p><b id="rkn" class="brush"></b><span id="rkb"></span></p><button id="rkp" type="button" aria-label="段を上げる">▶</button></div><ul id="rkpz"></ul><form method="dialog" class="row"><button class="btn" value="go">いどむ</button><button class="btn sub" value="">やめる</button></form></dialog>
+<noscript>このゲームにはJavaScriptが必要です。</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

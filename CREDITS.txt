@@ -1,0 +1,7 @@
+星折りの夜  素材と権利
+
+描画          Three.js r180  MIT License（vendor/THREE-LICENSE.txt）
+木の枝ぶり    ez-tree の成長計算を使用  MIT License  Copyright (c) 2024 Daniel Greenheck（licenses/EZ-TREE-LICENSE.txt）
+人物の素体    VRoid の CC0 モデル（madjin/vrm-samples）を作り替え。ヒオリ、折り鶴のチヨ、墨龍は一から作成
+人物の動き    KayKit Adventurers（CC0、Kay Lousberg）を調整
+書体          Google Fonts：Yuji Boku、Shippori Mincho B1、Zen Kaku Gothic New、Klee One（SIL Open Font License）
