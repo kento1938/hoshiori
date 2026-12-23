@@ -18,7 +18,7 @@ export function makeMana(cb = {}) {
     begin() { if (M.on) return; M.on = true; M.t = 0; M.lv = 0; M.starve = false; cb.begin?.(); },
     cancel() { if (!M.on) return; M.on = false; M.t = M.lv = 0; cb.end?.(); },
     // 放つ。輪が閉じた直後なら会心
-    release() { const lv = M.lv, crit = lv > 0 && M.t - STEPS[lv - 1] < M.d.win; M.on = false; M.t = M.lv = 0; cb.end?.(); return { lv, crit }; },
+    release() { const lv = M.lv, crit = lv > 0 && M.t - STEPS[lv - 1] < M.d.win + (M.extra || 0); M.on = false; M.t = M.lv = 0; cb.end?.(); return { lv, crit }; },
     get k() { return M.on ? clamp(M.t / STEPS[2]) : 0; }, get ring() { if (!M.on) return 0; const a = M.lv ? STEPS[M.lv - 1] : 0, b = STEPS[Math.min(2, M.lv)]; return M.lv > 2 ? 1 : clamp((M.t - a) / (b - a)); }, get heat() { return M.on && M.lv > 2 ? clamp((M.t - STEPS[2]) / (M.d.over - STEPS[2])) : 0; },
     update(dt, mul = 1) {
       if (M.on) {

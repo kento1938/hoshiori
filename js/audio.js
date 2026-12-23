@@ -73,5 +73,15 @@ export const audio = {
   gong() { if (!A) return; const t = A.currentTime;[1, 1.48, 2.1, 2.9].forEach((k, i) => tone('sine', 98 * k, 96 * k, t, .01, 3.2 / (i + 1), .18, sfx, .7)); taiko(t, .7, 60, sfx); },
   win() { if (!A) return; const t = A.currentTime;[74, 76, 78, 81, 83, 86, 88, 90, 93].forEach((m, i) => koto(m, t + i * .09, .34, sfx, .8, 0, .7)); },
   roar(k = 1) { if (!A) return; const t = A.currentTime; for (const [f, v] of [[82, .30], [123, .20], [61, .28]]) tone('sawtooth', f * 1.7, f * .55, t, .10, 1.9 * k, v * .5 * k, sfx, .9); hiss('bandpass', 1500, 220, .8, t, .06, 1.8 * k, .5 * k, sfx, .7); hiss('lowpass', 700, 70, .7, t, .02, 2.2 * k, .6 * k, sfx, .6); },
+  // らくがき式神・百鬼夜行・花火
+  bonk(k = 1) { if (!A) return; const t = A.currentTime; tone('sine', 420 / k, 90 / k, t, .003, .13 * k, .34, sfx, .15); tone('square', 210 / k, 60, t, .002, .05, .07, sfx, .1); hiss('lowpass', 1400, 200, .7, t, .002, .07, .2, sfx, .1); },
+  boing(k = 1) { if (!A) return; const t = A.currentTime; for (let i = 0; i < 4; i++) tone('triangle', (260 + i * 60) * k, (520 + i * 40) * k, t + i * .055, .004, .06, .13 - i * .025, sfx, .25); },
+  born() { if (!A) return; const t = A.currentTime; [74, 78, 81, 86, 90].forEach((m, i) => koto(m, t + i * .05, .3, sfx, .6, 0, .7)); hiss('bandpass', 900, 5200, 1.1, t, .04, .3, .2, sfx, .4); tone('triangle', 300, 1200, t + .24, .01, .16, .16, sfx, .4); },
+  fuda() { if (!A) return; const t = A.currentTime; hiss('highpass', 2600, 5200, .8, t, .002, .09, .26, sfx, .2); koto(69, t + .02, .32, sfx, .6, 0, .6); koto(76, t + .09, .28, sfx, .6, 0, .6); },
+  tub() { if (!A) return; const t = A.currentTime; [1, 1.52, 2.31, 3.07, 4.4].forEach((k, i) => tone(i ? 'sine' : 'triangle', 318 * k, 306 * k, t, .002, 1.5 / (i * .6 + 1), .26 / (i * .5 + 1), sfx, .5)); hiss('bandpass', 3200, 1400, 1.2, t, .001, .09, .34, sfx, .2); },
+  meow() { if (!A) return; const t = A.currentTime; tone('sawtooth', 520, 880, t, .06, .12, .10, sfx, .4); tone('sawtooth', 880, 430, t + .16, .02, .34, .10, sfx, .4); tone('sine', 1040, 860, t + .16, .02, .3, .06, sfx, .4); },
+  achoo() { if (!A) return; const t = A.currentTime; hiss('bandpass', 1600, 700, .9, t, .012, .34, .6, sfx, .4); tone('triangle', 900, 300, t, .01, .16, .16, sfx, .3); },
+  shoot(pan = 0) { if (!A) return; const t = A.currentTime; tone('sine', 640, 1750, t, .10, 1.0, .055, sfx, .6, pan); tone('sine', 655, 1690, t, .10, 1.0, .035, sfx, .6, pan); hiss('bandpass', 700, 2400, 2.2, t, .08, .9, .05, sfx, .3, pan); },
+  boom(k = 1, pan = 0) { if (!A) return; const t = A.currentTime; tone('sine', 96, 30, t, .004, 1.1 * k, .62 * k, sfx, .7, pan); hiss('lowpass', 900, 70, .7, t, .003, 1.0 * k, .5 * k, sfx, .7, pan); for (let i = 0; i < 14; i++) hiss('highpass', 3800, 5200, .8, t + .45 + Math.random() * 1.1, .001, .03, .05, sfx, .3, pan); },
   whale() { if (!A) return; const t = A.currentTime; tone('sine', 190, 70, t, .4, 2.2, .3, sfx, .9); tone('triangle', 96, 150, t + .5, .5, 1.8, .16, sfx, .9); },
 };
